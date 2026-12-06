@@ -1,9 +1,9 @@
-const CACHE_NAME = "ideas-hub-v3";
+const CACHE_NAME = "ideas-hub-v4";
 const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
-  "./script.js",
+  "./script.js?v=4",
   "./favicon.svg",
   "./manifest.webmanifest"
 ];
