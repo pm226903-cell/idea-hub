@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsIdea() {
+      return signedIn()
+        && (resource.data.get('ownerId', '') == request.auth.uid
+          || resource.data.get('authorId', '') == request.auth.uid);
+    }
+
+    function ownsIdeaById(ideaId) {
+      let ideaPath = /databases/$(database)/documents/ideas/$(ideaId);
+      return signedIn()
+        && exists(ideaPath)
+        && (get(ideaPath).data.get('ownerId', '') == request.auth.uid
+          || get(ideaPath).data.get('authorId', '') == request.auth.uid);
+    }
+
+    function validIdea() {
+      return request.resource.data.keys().hasOnly([
+          'title', 'description', 'category', 'tags', 'name', 'author',
+          'ownerId', 'authorId', 'likes', 'likedBy', 'comments', 'createdAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.category is string
+        && request.resource.data.tags is list
+        && request.resource.data.name is string
+        && request.resource.data.author is string
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.likes is int
+        && request.resource.data.likes >= 0
+        && request.resource.data.likedBy is list
+        && request.resource.data.comments is list
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    function validIdeaEdit() {
+      return ownsIdea()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title', 'description', 'category', 'tags', 'updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.category is string
+        && request.resource.data.tags is list;
+    }
+
+    function validLikeChange() {
+      let previousLikes = resource.data.get('likes', 0);
+      let previousUsers = resource.data.get('likedBy', []);
+      let nextLikes = request.resource.data.get('likes', 0);
+      let nextUsers = request.resource.data.get('likedBy', []);
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likedBy'])
+        && previousLikes is int
+        && nextLikes is int
+        && previousUsers is list
+        && nextUsers is list
+        && (
+          (!(request.auth.uid in previousUsers)
+            && request.auth.uid in nextUsers
+            && nextLikes == previousLikes + 1
+            && nextUsers.size() == previousUsers.size() + 1)
+          ||
+          (request.auth.uid in previousUsers
+            && !(request.auth.uid in nextUsers)
+            && nextLikes == previousLikes - 1
+            && nextUsers.size() == previousUsers.size() - 1)
+        );
+    }
+
+    function validProfile() {
+      return request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 160;
+    }
+
+    match /ideas/{ideaId} {
+      allow read: if true;
+      allow create: if signedIn() && validIdea();
+      allow update: if validIdeaEdit() || validLikeChange();
+      allow delete: if ownsIdea();
+
+      match /comments/{commentId} {
+        allow read: if exists(/databases/$(database)/documents/ideas/$(ideaId));
+        allow create: if signedIn()
+          && exists(/databases/$(database)/documents/ideas/$(ideaId))
+          && request.resource.data.keys().hasOnly(['userId', 'name', 'text', 'createdAt'])
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 50
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 300
+          && request.resource.data.createdAt is timestamp;
+        allow delete: if signedIn()
+          && (resource.data.userId == request.auth.uid || ownsIdeaById(ideaId));
+        allow update: if false;
+      }
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'createdAt', 'updatedAt'])
+        && validProfile();
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'bio', 'updatedAt'])
+        && validProfile();
+      allow delete: if false;
+
+      match /notifications/{notificationId} {
+        allow read, delete: if signedIn() && request.auth.uid == userId;
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly([
+            'actorId', 'actorName', 'ideaId', 'ideaTitle', 'text', 'createdAt', 'read'
+          ])
+          && request.resource.data.actorId == request.auth.uid
+          && request.resource.data.actorName is string
+          && request.resource.data.ideaId is string
+          && request.resource.data.ideaTitle is string
+          && request.resource.data.text is string
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.read == false
+          && get(/databases/$(database)/documents/ideas/$(request.resource.data.ideaId))
+            .data.get('ownerId', get(/databases/$(database)/documents/ideas/$(request.resource.data.ideaId))
+              .data.get('authorId', '')) == userId;
+        allow update: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+          && request.resource.data.read is bool;
+      }
+    }
+  }
+}

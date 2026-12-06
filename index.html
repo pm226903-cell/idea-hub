@@ -124,6 +124,12 @@
             <option value="popular">Most liked</option>
           </select>
         </div>
+        <div id="localIdeasNotice" class="empty-state" hidden>
+          <p>Ideas saved on this device are not in your cloud account yet.</p>
+          <p><strong id="localIdeasCount"></strong></p>
+          <button id="importLocalIdeasButton" class="secondary-button" type="button">Upload saved ideas</button>
+        </div>
+        <p id="appError" class="form-error" role="alert"></p>
         <div id="ideaList"></div>
       </section>
     </div>
@@ -134,13 +140,17 @@
       <button id="closeAuth" class="close-button" type="button" aria-label="Close">×</button>
       <p class="section-kicker">Welcome to Ideas Hub</p>
       <h2 id="authTitle">Log in</h2>
-      <div class="form-row">
+      <div id="authNameRow" class="form-row" hidden>
         <label for="authName">Name</label>
         <input id="authName" type="text" maxlength="50" placeholder="Your name" required>
       </div>
       <div class="form-row">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-row">
         <label for="authPassword">Password</label>
-        <input id="authPassword" type="password" minlength="4" placeholder="At least 4 characters" required>
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password" required>
       </div>
       <p id="authError" class="form-error" role="alert"></p>
       <button id="authSubmit" class="auth-submit" type="submit">Log in</button>
@@ -187,6 +197,6 @@
     </form>
   </dialog>
 
-  <script src="script.js?v=7"></script>
+  <script type="module" src="script.js?v=8"></script>
 </body>
 </html>
