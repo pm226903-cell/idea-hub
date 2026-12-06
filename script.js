@@ -408,6 +408,7 @@ ideaForm.addEventListener("submit", event => {
       tags,
       comments: [],
       likes: 0,
+      likedBy: [],
       createdAt: Date.now()
     });
   }
