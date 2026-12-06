@@ -7,6 +7,8 @@
   "orientation": "any",
   "background_color": "#f7f6fb",
   "theme_color": "#6a4ad1",
+  "categories": ["social", "productivity", "education"],
+  "lang": "en",
   "icons": [
     {
       "src": "favicon.svg",

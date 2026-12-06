@@ -5,6 +5,8 @@ const APP_FILES = [
   "./style.css",
   "./script.js?v=4",
   "./favicon.svg",
+  "./robots.txt",
+  "./sitemap.xml",
   "./manifest.webmanifest"
 ];
 

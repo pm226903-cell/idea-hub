@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pm226903-cell.github.io/idea-hub/sitemap.xml
