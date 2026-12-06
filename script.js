@@ -73,6 +73,9 @@ ideas = ideas.filter(idea =>
   createdAt: Number.isFinite(idea.createdAt) ? idea.createdAt : Date.now(),
   category: idea.category || "Community",
   tags: Array.isArray(idea.tags) ? idea.tags : [],
+  likedBy: Array.isArray(idea.likedBy)
+    ? [...new Set(idea.likedBy.filter(userId => typeof userId === "string"))]
+    : [],
   comments: Array.isArray(idea.comments) ? idea.comments : []
 }));
 if (!Array.isArray(users)) users = [];
@@ -222,15 +225,25 @@ function displayIdeas() {
     );
 
     const actions = createElement("div", "card-actions");
-    const likeButton = createElement("button", "like-button", "♡ " + idea.likes);
+    const hasLiked = Boolean(currentUser && idea.likedBy.includes(currentUser.id));
+    const likeButton = createElement("button", "like-button",
+      (hasLiked ? "Unlike" : "Like") + " (" + idea.likes + ")");
     likeButton.type = "button";
-    likeButton.setAttribute("aria-label", "Like " + idea.title);
+    likeButton.setAttribute("aria-label", (hasLiked ? "Unlike " : "Like ") + idea.title);
+    likeButton.setAttribute("aria-pressed", String(hasLiked));
     likeButton.addEventListener("click", () => {
       if (!currentUser) {
         openAuth();
         return;
       }
-      idea.likes++;
+      const userIndex = idea.likedBy.indexOf(currentUser.id);
+      if (userIndex === -1) {
+        idea.likedBy.push(currentUser.id);
+        idea.likes++;
+      } else {
+        idea.likedBy.splice(userIndex, 1);
+        idea.likes = Math.max(0, idea.likes - 1);
+      }
       saveIdeas();
       displayIdeas();
     });
