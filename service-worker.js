@@ -1,4 +1,4 @@
-const CACHE_NAME = "ideas-hub-v1";
+const CACHE_NAME = "ideas-hub-v2";
 const APP_FILES = [
   "./",
   "./index.html",
