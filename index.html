@@ -28,6 +28,10 @@
     </a>
     <nav class="nav-actions" aria-label="Account">
       <span id="welcomeUser" class="welcome-user"></span>
+      <button id="profileButton" class="auth-button" type="button" hidden>Profile</button>
+      <button id="notificationsButton" class="auth-button notification-button" type="button" aria-label="Notifications" hidden>
+        Notifications <span id="notificationCount" class="notification-count" hidden>0</span>
+      </button>
       <button id="installButton" class="install-button" type="button">Install app</button>
       <button id="authButton" class="auth-button" type="button">Log in</button>
     </nav>
@@ -65,12 +69,31 @@
             <input id="ideaTitle" name="title" type="text" placeholder="Give your idea a memorable name" maxlength="100" required>
           </div>
           <div class="form-row">
+            <label for="ideaCategory">Category</label>
+            <select id="ideaCategory" name="category">
+              <option>Community</option>
+              <option>Technology</option>
+              <option>Education</option>
+              <option>Environment</option>
+              <option>Health</option>
+              <option>Art &amp; Culture</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="ideaTags">Tags <span class="optional-label">optional, comma-separated</span></label>
+            <input id="ideaTags" name="tags" type="text" placeholder="e.g. learning, local, green" maxlength="100">
+          </div>
+          <div class="form-row">
             <label for="ideaDescription">Description</label>
             <textarea id="ideaDescription" name="description" placeholder="What is it, and why does it matter?" maxlength="500" required></textarea>
             <small id="characterCount">0 / 500</small>
           </div>
           <p id="formError" class="form-error" role="alert"></p>
-          <button id="postButton" type="submit">Publish idea</button>
+          <div class="form-actions">
+            <button id="postButton" type="submit">Publish idea</button>
+            <button id="cancelEdit" class="secondary-button" type="button" hidden>Cancel edit</button>
+          </div>
         </form>
       </section>
 
@@ -84,6 +107,17 @@
         </div>
         <div class="search-row">
           <input id="searchInput" type="search" placeholder="Search ideas...">
+          <label class="sort-label" for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+            <option>Community</option>
+            <option>Technology</option>
+            <option>Education</option>
+            <option>Environment</option>
+            <option>Health</option>
+            <option>Art &amp; Culture</option>
+            <option>Other</option>
+          </select>
           <label class="sort-label" for="sortIdeas">Sort</label>
           <select id="sortIdeas">
             <option value="newest">Newest</option>
@@ -114,6 +148,34 @@
     </form>
   </dialog>
 
+  <dialog id="profileDialog" class="auth-dialog">
+    <form id="profileForm" method="dialog" novalidate>
+      <button class="close-button" type="button" data-close-dialog="profileDialog" aria-label="Close">×</button>
+      <p class="section-kicker">Your account</p>
+      <h2>Edit profile</h2>
+      <div class="form-row">
+        <label for="profileName">Display name</label>
+        <input id="profileName" maxlength="50" required>
+      </div>
+      <div class="form-row">
+        <label for="profileBio">About you</label>
+        <textarea id="profileBio" maxlength="160" placeholder="A short introduction"></textarea>
+      </div>
+      <p id="profileError" class="form-error" role="alert"></p>
+      <button type="submit">Save profile</button>
+    </form>
+  </dialog>
+
+  <dialog id="notificationsDialog" class="auth-dialog">
+    <form method="dialog">
+      <button class="close-button" type="submit" aria-label="Close">×</button>
+      <p class="section-kicker">Your activity</p>
+      <h2>Notifications</h2>
+      <div id="notificationList"></div>
+      <button id="markReadButton" class="secondary-button" type="button">Mark all as read</button>
+    </form>
+  </dialog>
+
   <dialog id="installDialog" class="auth-dialog install-dialog">
     <form method="dialog">
       <button class="close-button" type="submit" aria-label="Close">×</button>
@@ -125,6 +187,6 @@
     </form>
   </dialog>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

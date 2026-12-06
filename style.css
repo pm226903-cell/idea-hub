@@ -219,7 +219,7 @@ button:hover {
 
 .search-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 10px;
   align-items: center;
 }
@@ -231,6 +231,38 @@ button:hover {
   background: #fcfbff;
   color: #514c5f;
   font: inherit;
+}
+
+.form-row select {
+  width: 100%;
+  border: 1px solid #ddd8e8;
+  border-radius: 10px;
+  padding: 13px 14px;
+  background: #fcfbff;
+  color: #514c5f;
+  font: inherit;
+}
+
+.optional-label {
+  color: #9993a4;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.secondary-button {
+  background: #f2effa;
+  color: #58458b;
+  border: 1px solid #e3dcef;
+}
+
+.secondary-button:hover {
+  background: #e9e3f7;
+  transform: none;
 }
 
 .sort-label {
@@ -469,6 +501,148 @@ footer {
   color: #5d5868;
 }
 
+.idea-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.category-chip,
+.tag-chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.category-chip {
+  background: #eee9ff;
+  color: #593abe;
+}
+
+.idea-date {
+  color: #938da0;
+  font-size: 12px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag-chip {
+  background: #f4f3f7;
+  color: #6b6576;
+}
+
+.comments-section {
+  border-top: 1px solid #efedf4;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.comments-heading {
+  color: #514968;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.comment-list {
+  display: grid;
+  gap: 9px;
+}
+
+.comment {
+  position: relative;
+  border-radius: 10px;
+  background: #f8f7fb;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.comment p {
+  color: #514d5a;
+  line-height: 1.45;
+}
+
+.comment small {
+  display: block;
+  margin-top: 5px;
+  color: #918a9c;
+}
+
+.comment-delete {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  padding: 3px 6px;
+  background: transparent;
+  color: #9b2c2c;
+  font-size: 11px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.comment-input {
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.comment-submit {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.notification-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  border-radius: 999px;
+  padding: 0 4px;
+  background: #d84a55;
+  color: #fff;
+  font-size: 10px;
+}
+
+.notification-item {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  background: #f8f7fb;
+  color: #3e3948;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.notification-item.unread {
+  background: #f0ebff;
+  border-left: 3px solid #6a4ad1;
+}
+
+.notification-item small {
+  display: block;
+  margin-top: 5px;
+  color: #8d8798;
+}
+
+.notification-item:hover {
+  background: #ece7f9;
+  transform: none;
+}
+
 .auth-dialog {
   width: min(420px, calc(100% - 32px));
   border: 0;
@@ -567,15 +741,69 @@ footer {
 @media (max-width: 600px) {
   .topbar {
     height: 68px;
+    padding: 0 12px;
   }
 
   .welcome-user {
     display: none;
   }
 
+  .brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .nav-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  #notificationsButton {
+    font-size: 0;
+  }
+
+  #notificationsButton:before {
+    content: "🔔";
+    font-size: 14px;
+  }
+
+  #profileButton,
+  #installButton {
+    font-size: 0;
+  }
+
+  #profileButton:before {
+    content: "👤";
+    font-size: 14px;
+  }
+
+  #installButton:before {
+    content: "Install";
+    font-size: 10px;
+  }
+
+  #authButton {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
   .hero {
     min-height: 330px;
     padding-block: 44px;
+  }
+
+  @media (max-width: 360px) {
+    .topbar {
+      padding-inline: 8px;
+    }
+
+    .brand > span:last-child {
+      display: none;
+    }
   }
 
   .hero-copy h1 {
