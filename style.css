@@ -504,6 +504,16 @@ footer {
   margin-top: 4px;
 }
 
+.install-dialog h2 {
+  margin: 4px 0 12px;
+  color: #352751;
+}
+
+.install-help {
+  color: #666176;
+  line-height: 1.65;
+}
+
 .text-button {
   width: 100%;
   margin-top: 10px;

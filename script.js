@@ -18,6 +18,7 @@ const toggleAuth = document.getElementById("toggleAuth");
 const authButton = document.getElementById("authButton");
 const welcomeUser = document.getElementById("welcomeUser");
 const installButton = document.getElementById("installButton");
+const installDialog = document.getElementById("installDialog");
 let installPrompt = null;
 
 let ideas = [];
@@ -225,6 +226,7 @@ authForm.addEventListener("submit", event => {
   authDialog.close();
   updateAccountUI();
   displayIdeas();
+  installButton.hidden = false;
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
@@ -233,7 +235,10 @@ authForm.addEventListener("submit", event => {
   });
 
   installButton.addEventListener("click", async () => {
-    if (!installPrompt) return;
+    if (!installPrompt) {
+      installDialog.showModal();
+      return;
+    }
     installPrompt.prompt();
     await installPrompt.userChoice;
     installPrompt = null;
