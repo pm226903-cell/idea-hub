@@ -874,7 +874,7 @@ window.addEventListener("appinstalled", () => {
 });
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+    navigator.serviceWorker.register("./service-worker.js?v=9").catch(error => {
       console.error("Service worker registration failed.", error);
       showAppError("The app opened, but offline installation support could not start.");
     });
