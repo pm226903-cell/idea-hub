@@ -1,0 +1,18 @@
+{
+  "name": "Ideas Hub",
+  "short_name": "Ideas Hub",
+  "description": "Share ideas and inspire your community.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f6fb",
+  "theme_color": "#6a4ad1",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

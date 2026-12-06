@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6a4ad1">
+  <title>Ideas Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ideas Hub home">
+      <span class="brand-mark">IH</span>
+      <span>Ideas Hub</span>
+    </a>
+    <nav class="nav-actions" aria-label="Account">
+      <span id="welcomeUser" class="welcome-user"></span>
+      <button id="installButton" class="install-button" type="button" hidden>Install app</button>
+      <button id="authButton" class="auth-button" type="button">Log in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Ideas become impact</p>
+        <h1>Turn imagination into<br><span>something remarkable.</span></h1>
+        <p class="tagline">Share your brightest ideas, discover fresh thinking, and inspire a community.</p>
+        <button id="heroButton" class="hero-button" type="button">Share an idea</button>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="idea-bubble bubble-one">Create</div>
+        <div class="idea-bubble bubble-two">Imagine</div>
+        <div class="idea-bubble bubble-three">Inspire</div>
+        <div class="bulb">💡</div>
+      </div>
+    </section>
+
+    <div class="app-layout">
+      <section class="create" aria-labelledby="share-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">New idea</p>
+            <h2 id="share-heading">Share your spark</h2>
+          </div>
+        </div>
+        <form id="ideaForm" novalidate>
+          <div class="form-row">
+            <label for="ideaTitle">Idea title</label>
+            <input id="ideaTitle" name="title" type="text" placeholder="Give your idea a memorable name" maxlength="100" required>
+          </div>
+          <div class="form-row">
+            <label for="ideaDescription">Description</label>
+            <textarea id="ideaDescription" name="description" placeholder="What is it, and why does it matter?" maxlength="500" required></textarea>
+            <small id="characterCount">0 / 500</small>
+          </div>
+          <p id="formError" class="form-error" role="alert"></p>
+          <button id="postButton" type="submit">Publish idea</button>
+        </form>
+      </section>
+
+      <section class="ideas" aria-labelledby="explore-heading">
+        <div class="section-heading feed-heading">
+          <div>
+            <p class="section-kicker">Community</p>
+            <h2 id="explore-heading">Explore ideas</h2>
+          </div>
+          <span id="ideaCount" class="idea-count"></span>
+        </div>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Search ideas...">
+          <label class="sort-label" for="sortIdeas">Sort</label>
+          <select id="sortIdeas">
+            <option value="newest">Newest</option>
+            <option value="popular">Most liked</option>
+          </select>
+        </div>
+        <div id="ideaList"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <form id="authForm" method="dialog">
+      <button id="closeAuth" class="close-button" type="button" aria-label="Close">×</button>
+      <p class="section-kicker">Welcome to Ideas Hub</p>
+      <h2 id="authTitle">Log in</h2>
+      <div class="form-row">
+        <label for="authName">Name</label>
+        <input id="authName" type="text" maxlength="50" placeholder="Your name" required>
+      </div>
+      <div class="form-row">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" minlength="4" placeholder="At least 4 characters" required>
+      </div>
+      <p id="authError" class="form-error" role="alert"></p>
+      <button id="authSubmit" class="auth-submit" type="submit">Log in</button>
+      <button id="toggleAuth" class="text-button" type="button">New here? Create an account</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
